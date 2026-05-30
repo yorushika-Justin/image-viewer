@@ -19,7 +19,7 @@ ZOOM_FACTOR = 1.1
 # 图片格式配置
 SUPPORTED_FORMATS = [
     '.jpg', '.jpeg', '.png', '.bmp', '.gif',
-    '.tiff', '.tif', '.webp', '.ico', '.svg'
+    '.tiff', '.tif', '.webp', '.ico'
 ]
 
 # 性能配置

@@ -166,13 +166,22 @@ class ImageManager(QObject):
         """图片加载完成"""
         # 添加到缓存
         self._cache[file_path] = pixmap
-        
-        # 限制缓存大小
+
+        # 限制缓存大小，保留当前图片
         while len(self._cache) > config.MAX_CACHE_SIZE:
-            oldest = next(iter(self._cache))
-            if oldest != file_path:
-                del self._cache[oldest]
-        
+            # 找到最旧的非当前图片
+            oldest_key = None
+            for key in self._cache:
+                if key != file_path:
+                    oldest_key = key
+                    break
+
+            if oldest_key:
+                del self._cache[oldest_key]
+            else:
+                # 缓存中只有当前图片，无法再清理
+                break
+
         if file_path == self._current_path:
             self._current_pixmap = pixmap
             self.current_changed.emit(file_path, pixmap)

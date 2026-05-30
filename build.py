@@ -64,11 +64,11 @@ def build_exe():
         'PyQt5.QtCore',
         'PyQt5.QtGui',
         'PyQt5.QtWidgets',
-        'config',
-        'utils',
-        'image_manager',
-        'event_handler',
-        'viewer',
+        'src.config',
+        'src.utils',
+        'src.image_manager',
+        'src.event_handler',
+        'src.viewer',
     ]
     
     for imp in hidden_imports:

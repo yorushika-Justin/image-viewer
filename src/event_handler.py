@@ -2,6 +2,7 @@
 事件处理模块
 """
 
+import os
 from PyQt5.QtCore import Qt, QPoint
 from PyQt5.QtWidgets import QFileDialog
 
@@ -41,7 +42,11 @@ class EventHandler:
             else:
                 self._viewer.next_image()
             return True
-        
+        elif button == Qt.MiddleButton:
+            # 中键点击：重置视图
+            self._viewer.reset_view()
+            return True
+
         return False
     
     def handle_mouse_release(self, event):
@@ -117,23 +122,24 @@ class EventHandler:
     
     def _open_file(self):
         """打开文件"""
-        filters = "图片文件 ("
-        for fmt in config.SUPPORTED_FORMATS:
-            filters += f"*{fmt} "
-        filters = filters.strip() + ");;所有文件 (*.*)"
-        
+        formats = " ".join(f"*{fmt}" for fmt in config.SUPPORTED_FORMATS)
+        filters = f"图片文件 ({formats});;所有文件 (*.*)"
+
         file_path, _ = QFileDialog.getOpenFileName(
-            self._viewer, "选择图片", "", filters
+            self._viewer, "选择图片", config.get_last_folder(), filters
         )
-        
+
         if file_path:
+            folder = os.path.dirname(os.path.abspath(file_path))
+            config.set_last_folder(folder)
             self._viewer.load_image(file_path)
     
     def _open_folder(self):
-        """打开文件夹"""
+        """打开文件夹 - 使用上次位置"""
         folder_path = QFileDialog.getExistingDirectory(
-            self._viewer, "选择图片文件夹", ""
+            self._viewer, "选择图片文件夹", config.get_last_folder()
         )
-        
+
         if folder_path:
+            config.set_last_folder(folder_path)
             self._viewer.load_directory(folder_path)
